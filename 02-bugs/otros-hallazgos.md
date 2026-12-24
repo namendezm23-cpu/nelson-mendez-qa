@@ -16,7 +16,7 @@ Hallazgos con `problem_user`, `error_user`, `visual_user` y `performance_glitch_
 | BUG-18 | visual_user | El primer producto de la lista siempre muestra la foto del perro con la pelota. En el detalle se ve la foto correcta | Foto correcta | Media / Media |
 | BUG-19 | visual_user | El ícono del carrito y el menú de tres líneas se ven torcidos. En ventana angosta el carrito queda flotando | Bien alineados | Baja / Baja |
 | BUG-20 | visual_user | En ventanas angostas el título se alinea a la derecha y los botones se ven desalineados | Alineado a la izquierda | Baja / Baja |
-| BUG-21 | visual_user | El botón de Checkout aparece en la esquina superior derecha de la pantalla del carrito, lejos de donde está normalmente, y es fácil creer que no existe | Aparece debajo de la lista de productos | Baja / Media |
+| BUG-21 | visual_user | El botón Checkout aparece arriba, junto al ícono del carrito, y no en su lugar habitual de la página del carrito | El botón está debajo de la lista de productos | Baja / Media |
 | BUG-22 | performance_glitch_user | Varias acciones tardan de 5 a 7 segundos (ver tabla abajo) | Menos de 1 segundo | Media / Media |
 
 ## Precios en la lista con visual_user
@@ -38,10 +38,22 @@ Al abrir el detalle de cada producto sí aparece el precio real.
 |---|---|---|
 | Login | unos 6 s | menos de 1 s |
 | Volver del detalle a la lista | unos 5.5 s | menos de 1 s |
-| Usar el filtro de orden | unos 5.5 s | [medir] |
-| Desde la confirmación de compra, volver a la lista y usar la flecha atrás | unos 7 s | [medir] |
+| Usar el filtro de orden | unos 5.5 s | menos de 1 s  |
+| Desde la confirmación de compra, volver a la lista y usar la flecha atrás | unos 7 s | menos de 1 s  |
 
 ## Observaciones
 - Con `visual_user` el filtro ordena igual que con `standard_user`, usando los precios reales, así que la lista se ve desordenada frente a los precios mostrados.
 - Con `visual_user` el contador del carrito, agregar y quitar productos sí funcionan.
 - `locked_out_user` se bloquea como se espera (caso LOG-06).
+
+## Evidencia
+
+### BUG-17: precios de la lista distintos a los reales (visual_user)
+Lista con precios incorrectos:
+![Lista de visual_user con precios incorrectos](/01-manual/Capturas/bug-17-visual-lista.png)
+
+Detalle del mismo producto con el precio real:
+![Detalle con el precio real](/01-manual/Capturas/bug-17-visual-precios.png)
+
+### BUG-21: botón Checkout en otra ubicación (visual_user)
+![Carrito con el botón Checkout arriba](/01-manual/Capturas/bug-21-visual-sin-checkout.png)
